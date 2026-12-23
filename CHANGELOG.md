@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 - Release workflows: actions are pinned to commit SHAs and kept up to date by Dependabot; Syft and Grype are installed at fixed versions and checked against committed checksums instead of piping install scripts from `main`; scanning, the Dependency-Track upload, and signing run in separate jobs with only the permissions and secrets each needs. `publish.yml` no longer passes a PyPI password, as releases use Trusted Publishing (#25, #26, #27)
+- Release SBOMs now ship with their signing certificates (`.pem`), so the signatures can be verified; `sbom/README.md` describes how. `cyclonedx-bom` is installed at a fixed version
 
 ## [0.8.6] - 2026-08-04
 
