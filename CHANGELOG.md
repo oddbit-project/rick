@@ -4,6 +4,12 @@ All notable changes to the [Rick](https://github.com/oddbit-project/rick) projec
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+- RequestRecord: after a successful `is_valid()`, nested `record` and `recordset` values are now the filtered output of the nested class. Previously the parent's `get()`, `get_data()`, `bind()` and `bindx()` returned the raw input, so nested filters were lost and undeclared client-supplied keys passed through (CWE-915). Undeclared nested keys are now dropped, and declared nested fields that were not sent appear as `None`: declare any nested key your code reads. Changes that a `validator_<field>` method makes to the raw nested `data` no longer reach the parent: use `self.set()` in the nested field's own validator method (#22)
+- RequestRecord: `is_valid()` now returns `False` with a validation error when a nested record, recordset or recordset item has the wrong type, instead of raising `AttributeError` or `TypeError`. An explicit `None` for an optional record or recordset is treated as absent (#28)
+
 ## [0.8.6] - 2026-08-04
 
 ### Fixed
@@ -236,7 +242,7 @@ Version bump release.
 - Injectable mixin
 - Validator framework with string, numeric, network, hash, and misc validators
 
-[Unreleased]: https://github.com/oddbit-project/rick/compare/v0.8.2...HEAD
+[Unreleased]: https://github.com/oddbit-project/rick/compare/v0.8.6...HEAD
 [0.8.2]: https://github.com/oddbit-project/rick/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/oddbit-project/rick/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/oddbit-project/rick/compare/0.7.1...v0.8.0
