@@ -1,20 +1,31 @@
 # Software Bill of Materials (SBOM)
 
-This directory contains automatically generated SBOM files for the rick project.
+The SBOMs of the rick project are attached to each [release](https://github.com/oddbit-project/rick/releases).
 
 ## Files
 
 - **sbom-cyclonedx.json** - CycloneDX format SBOM in JSON
-- **sbom-cyclonedx.xml** - CycloneDX format SBOM in XML
 - **sbom-spdx.json** - SPDX format SBOM in JSON
-- **sbom-spdx.spdx** - SPDX format SBOM in tag-value format
+- **\*.sig** - Signature of each SBOM
+- **\*.pem** - Signing certificate of each SBOM (releases after 0.8.6)
 
 ## Generation
 
-SBOMs are automatically generated and updated by the GitHub Actions workflow (`.github/workflows/sbom.yml`) on:
-- Every push to the `master` branch
-- Every release
-- Manual workflow dispatch
+SBOMs are generated, scanned, signed and attached by the GitHub Actions workflow (`.github/workflows/sbom.yml`) when a
+release is published.
+
+## Verification
+
+The SBOMs are signed with [cosign](https://github.com/sigstore/cosign), using the identity of the release workflow.
+To verify one, download it with its `.sig` and `.pem` files and replace `<tag>` with the release tag:
+
+```bash
+cosign verify-blob sbom-cyclonedx.json \
+  --signature sbom-cyclonedx.json.sig \
+  --certificate sbom-cyclonedx.json.pem \
+  --certificate-identity "https://github.com/oddbit-project/rick/.github/workflows/sbom.yml@refs/tags/<tag>" \
+  --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+```
 
 ## Formats
 
@@ -36,5 +47,7 @@ These SBOM files can be used for:
 ## Tools
 
 The SBOMs are generated using:
-- **cyclonedx-bom** - Official CycloneDX Python tool
-- **sbom4python** - Multi-format SBOM generator supporting both SPDX and CycloneDX
+- **cyclonedx-bom** - Official CycloneDX Python tool, for the CycloneDX SBOM
+- **syft** - Anchore SBOM generator, for the SPDX SBOM
+
+Both are scanned for known vulnerabilities with **grype**.
