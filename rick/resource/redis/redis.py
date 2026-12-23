@@ -1,5 +1,8 @@
 import base64
 import pickle
+import struct
+import time
+from datetime import timedelta
 
 import redis
 
@@ -25,7 +28,8 @@ class RedisCache(CacheInterface):
         trusted, either supply a non-executing serializer/deserializer (e.g.
         JSON, or rick's msgpack restricted to plain data types) via the
         serializer=/deserializer= parameters, or use CryptRedisCache, which
-        authenticates the stored bytes with Fernet256 before unpickling.
+        authenticates the stored bytes with Fernet256 before unpickling (see
+        its docstring for what this does not cover).
     """
 
     def __init__(self, **kwargs):
@@ -122,9 +126,38 @@ class RedisCache(CacheInterface):
 
 
 class CryptRedisCache(RedisCache):
-    def __init__(self, key: str = None, **kwargs):
+    """
+    RedisCache that encrypts and authenticates values with Fernet256
+
+    SECURITY WARNING (CWE-345 - Insufficient Verification of Data Authenticity):
+        By default only the value is authenticated, not the key it is stored under nor its
+        expiry. A party able to write to the Redis keyspace cannot read or forge
+        values, but can make get() return a genuine value:
+            - under another key, or under another prefix that uses the same
+              encryption key, by copying the stored bytes;
+            - after it expired, was removed or was overwritten, by writing back
+              a saved copy.
+
+        If the backing store is not trusted, use bind_context=True. The full key
+        (prefix included) and the expiry are then stored inside the encrypted
+        value, and get() treats an entry as a miss when they do not match, when it
+        expired, or when it was written without bind_context. It does not stop an
+        entry from being restored after it was removed or overwritten, until its
+        original expiry (forever if it had no ttl), nor from being copied to the
+        same key in another Redis database or server that uses the same encryption
+        key.
+    """
+
+    # marks values that carry their expiry and key. A pickle never starts with it, and its first byte
+    # makes pickle.loads() fail at once if a cache without bind_context reads such a value
+    _BOUND_MARKER = b"rick-bound-1:"
+    # expiry (0 if none), key length
+    _BOUND_HEADER = struct.Struct(">dI")
+
+    def __init__(self, key: str = None, bind_context: bool = False, **kwargs):
         """
         :param key_list: base64-encode key (256 bit)
+        :param bind_context: if True, reject values moved to another key or restored after expiring
         :param kwargs: list of optional parameters
 
         Available parameters:
@@ -164,8 +197,58 @@ class CryptRedisCache(RedisCache):
 
         super().__init__(**kwargs)
         self._crypt = Fernet256(key)
+        self._bind_context = bind_context
         self._serialize = self._serializer
         self._deserialize = self._deserializer
+
+    def get(self, key):
+        if not self._bind_context:
+            return super().get(key)
+
+        full_key = self._prefix + key
+        v = self._redis.get(full_key)
+        payload = None if v is None else self._unbind(full_key, self._crypt.decrypt(v))
+        if payload is None:
+            self.misses += 1
+            return None
+
+        self.hits += 1
+        # authenticated by decrypt(), see _deserializer()
+        return pickle.loads(payload)  # nosec B301
+
+    def set(self, key, value, ttl=None):
+        if not self._bind_context or value is None:
+            return super().set(key, value, ttl)
+
+        full_key = self._prefix + key
+        data = self._crypt.encrypt(self._bind(full_key, pickle.dumps(value), ttl))
+        return self._redis.set(full_key, data, ex=ttl)
+
+    def _bind(self, full_key: str, payload: bytes, ttl) -> bytes:
+        expires = 0
+        if ttl is not None:
+            if isinstance(ttl, timedelta):
+                ttl = ttl.total_seconds()
+            # whole seconds, as Redis applies them
+            expires = time.time() + int(ttl)
+        key_bytes = full_key.encode("utf-8")
+        header = self._BOUND_HEADER.pack(expires, len(key_bytes))
+        return self._BOUND_MARKER + header + key_bytes + payload
+
+    def _unbind(self, full_key: str, data: bytes):
+        """
+        Return the pickled value, or None if data does not belong to full_key or has expired
+        """
+        if not data.startswith(self._BOUND_MARKER):
+            return None
+        offset = len(self._BOUND_MARKER)
+        expires, key_len = self._BOUND_HEADER.unpack_from(data, offset)
+        offset += self._BOUND_HEADER.size
+        if data[offset : offset + key_len] != full_key.encode("utf-8"):
+            return None
+        if expires and time.time() >= expires:
+            return None
+        return data[offset + key_len :]
 
     def _serializer(self, data):
         if data is not None:
