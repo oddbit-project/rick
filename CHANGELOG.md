@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Security
 - Release workflows: actions are pinned to commit SHAs and kept up to date by Dependabot; Syft and Grype are installed at fixed versions and checked against committed checksums instead of piping install scripts from `main`; scanning, the Dependency-Track upload, and signing run in separate jobs with only the permissions and secrets each needs. `publish.yml` no longer passes a PyPI password, as releases use Trusted Publishing (#25, #26, #27)
 - Release SBOMs now ship with their signing certificates (`.pem`), so the signatures can be verified; `sbom/README.md` describes how. `cyclonedx-bom` is installed at a fixed version
+- CryptRedisCache: new `bind_context=True` option that stores the key and expiry inside the encrypted value, so a party able to write to Redis can no longer move a genuine value to another key or restore an expired one (CWE-345). It is off by default and nothing changes unless you enable it; when you do, existing entries are treated as misses. The docs describe the default's limits and what the option does not cover (#23)
 
 ## [0.8.6] - 2026-08-04
 

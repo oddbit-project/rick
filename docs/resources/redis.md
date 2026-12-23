@@ -206,7 +206,7 @@ Encrypted Redis cache implementation that extends `RedisCache` with automatic en
 ### Constructor Parameters
 
 ```python
-CryptRedisCache(key, **kwargs)
+CryptRedisCache(key, bind_context=False, **kwargs)
 ```
 
 **Required Parameter:**
@@ -214,6 +214,12 @@ CryptRedisCache(key, **kwargs)
 | Parameter | Type | Description                                          |
 |-----------|------|------------------------------------------------------|
 | `key`     | str  | Encryption key that must be exactly 64 bytes when UTF-8 encoded (will be base64 encoded) |
+
+**Optional Parameter:**
+
+| Parameter      | Type | Default | Description                                                                      |
+|----------------|------|---------|----------------------------------------------------------------------------------|
+| `bind_context` | bool | False   | Reject values that were moved to another key or restored after expiring          |
 
 **Additional Parameters:** All parameters from `RedisCache` are supported.
 
@@ -235,6 +241,9 @@ print(f"Key: {encryption_key}")
 
 `CryptRedisCache` inherits all methods from `RedisCache`. Values are automatically encrypted on `set()` and decrypted on
 `get()`.
+
+**Important:** by default, only the value is authenticated, not the key or the TTL. If Redis is not trusted, see
+[Binding values to their key and expiry](#binding-values-to-their-key-and-expiry-cwe-345).
 
 ## Basic Usage Examples
 
@@ -370,7 +379,8 @@ ENCRYPTION_KEY = secrets.token_hex(32)
 session_cache = CryptRedisCache(
     key=ENCRYPTION_KEY,
     host='localhost',
-    prefix='session:'
+    prefix='session:',
+    bind_context=True  # reject swapped or expired sessions
 )
 
 # Store session data securely
@@ -871,7 +881,8 @@ it applies to `RedisCache` out of the box.
 1. **Use `CryptRedisCache` for any data crossing a trust boundary.** It encrypts and
    authenticates values with `Fernet256` before they reach Redis, so tampered or
    forged bytes are rejected before they are ever unpickled (provided the key stays
-   secret). This is the recommended option for sensitive or shared deployments.
+   secret). This is the recommended option for sensitive or shared deployments,
+   with [`bind_context=True`](#binding-values-to-their-key-and-expiry-cwe-345).
 2. **Supply a non-executing serializer** when you only store plain data:
 
     ```python
@@ -894,6 +905,52 @@ it applies to `RedisCache` out of the box.
 3. **Restrict and authenticate Redis.** Require a password, bind to a private
    interface / Unix socket, enable TLS (`ssl=True`), and never share the database with
    untrusted workloads.
+
+### Binding values to their key and expiry (CWE-345)
+
+By default, `CryptRedisCache` authenticates the value, but not the key it is stored under or its
+TTL. An attacker who can write to Redis cannot read or forge values, but can reuse genuine ones:
+
+- **Swap:** copy the bytes of `session:<admin>` over `session:<attacker>`, and `get()` returns the
+  admin's session for the attacker's key. This also works between prefixes that share an encryption
+  key.
+- **Replay:** save the bytes of an entry and write them back after it expired, was removed or was
+  overwritten, and `get()` returns it again.
+
+This does not matter when only trusted parties can write to Redis. Otherwise, enable
+`bind_context`, especially for sessions, permissions or per-user data:
+
+```python
+from rick.resource.redis import CryptRedisCache
+
+cache = CryptRedisCache(
+    key=encryption_key,
+    host='localhost',
+    prefix='session:',
+    bind_context=True
+)
+```
+
+The full key (prefix included) and the expiry are then stored inside the encrypted value, and `get()`
+returns `None` for an entry that was moved to another key or has expired.
+
+Before enabling it:
+
+- Entries written without `bind_context` are treated as misses, so an existing cache starts cold.
+- Every process that shares the entries must use the same setting. Without `bind_context`, reading an
+  entry written with it raises an exception; use a new prefix if both have to run side by side.
+- The expiry is checked against the local clock, so keep the clocks of all servers in sync.
+- The expiry is fixed by `set()`. Changing the TTL through `client()` can shorten the life of an entry
+  but not extend it.
+- `has()` only checks that the key exists, so it can return `True` for an entry that `get()` rejects.
+
+**Remaining limits:**
+
+- An entry that was removed or overwritten can still be restored until its original expiry, or forever
+  if it had no TTL. Always set a TTL, and keep revocations, such as logouts, outside Redis if that
+  matters.
+- The Redis database and server are not part of the check. Use a different encryption key or prefix for
+  each database and environment, otherwise an entry can be copied to the same key in another one.
 
 ### Encryption key handling (`CryptRedisCache`)
 
