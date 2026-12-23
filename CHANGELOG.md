@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - RequestRecord: after a successful `is_valid()`, nested `record` and `recordset` values are now the filtered output of the nested class. Previously the parent's `get()`, `get_data()`, `bind()` and `bindx()` returned the raw input, so nested filters were lost and undeclared client-supplied keys passed through (CWE-915). Undeclared nested keys are now dropped, and declared nested fields that were not sent appear as `None`: declare any nested key your code reads. Changes that a `validator_<field>` method makes to the raw nested `data` no longer reach the parent: use `self.set()` in the nested field's own validator method (#22)
 - RequestRecord: `is_valid()` now returns `False` with a validation error when a nested record, recordset or recordset item has the wrong type, instead of raising `AttributeError` or `TypeError`. An explicit `None` for an optional record or recordset is treated as absent (#28)
+- Validator `alpha`, `alphanum`, `slug`, `md5`, `sha1`, `sha256`, `sha512`, `uuid` and `mac`: a valid value followed by a newline is now rejected. The patterns ended in `$`, which also matches just before a final newline (#24)
 
 ## [0.8.6] - 2026-08-04
 

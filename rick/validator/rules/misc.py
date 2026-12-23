@@ -42,7 +42,7 @@ class Id(Rule):
 @registry.register_cls(name="uuid")
 class Uuid(Rule):
     MSG_ERROR = "invalid uuid"
-    REGEX = re.compile(r"^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$")
+    REGEX = re.compile(r"^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}\Z")
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None

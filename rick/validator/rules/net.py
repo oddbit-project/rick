@@ -137,7 +137,7 @@ class Email(Rule):
 @registry.register_cls(name="mac")
 class Mac(Rule):
     MSG_ERROR = "invalid mac address"
-    REGEX = re.compile(r"^(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$")
+    REGEX = re.compile(r"^(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\Z")
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None
