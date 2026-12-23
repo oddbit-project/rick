@@ -242,8 +242,9 @@ user = cache.get('user:123')
 
 # Encrypted cache for sensitive data
 secure_cache = CryptRedisCache(
-    key='your-64-character-encryption-key-here-must-be-exactly-64ch',
-    host='localhost'
+    key='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',  # exactly 64 characters
+    host='localhost',
+    bind_context=True  # reject values moved to another key or restored after expiring
 )
 
 secure_cache.set('api_token', {'token': 'secret123'})

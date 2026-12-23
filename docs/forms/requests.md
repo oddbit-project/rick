@@ -39,9 +39,9 @@ from rick.mixin import Translator
 class UserRequest(RequestRecord):
 
     def init(self):
-        self.field('id', validators="required|minlen:4|maxlen:8")
-            .field('age', validators="required|numeric|between:9,125")
-            .field('phone', validators="numeric|minlen:8|maxlen:16")
+        (self.field('id', validators="required|minlen:4|maxlen:8")
+             .field('age', validators="required|numeric|between:9,125")
+             .field('phone', validators="numeric|minlen:8|maxlen:16"))
         return self
 ```
 

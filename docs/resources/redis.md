@@ -410,10 +410,11 @@ from rick.resource.redis import CryptRedisCache
 
 # Cache for encrypted API keys
 api_cache = CryptRedisCache(
-    key='your-64-character-key-here-replace-with-actual-key-value-ok',
+    key='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',  # exactly 64 characters
     host='localhost',
     db=1,
-    prefix='api:keys:'
+    prefix='api:keys:',
+    bind_context=True
 )
 
 # Store API key securely

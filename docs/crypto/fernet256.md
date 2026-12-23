@@ -211,6 +211,7 @@ TTL allows you to enforce token expiration:
 
 ```python
 from rick.crypto import Fernet256
+from rick.crypto.fernet256 import InvalidToken
 import time
 
 cipher = Fernet256(Fernet256.generate_key())
@@ -229,7 +230,7 @@ time.sleep(6)
 # Try to decrypt (fails)
 try:
     cipher.decrypt(token, ttl=5)
-except cipher.InvalidToken:
+except InvalidToken:
     print("Token expired!")
 ```
 
@@ -430,6 +431,7 @@ class EncryptedConfig:
 
 ```python
 from rick.crypto import Fernet256
+from rick.crypto.fernet256 import InvalidToken
 import pickle
 import time
 
@@ -453,7 +455,7 @@ class SessionManager:
                 self.cipher.decrypt(token, ttl=self.ttl)
             )
             return session
-        except Fernet256.InvalidToken:
+        except InvalidToken:
             return None
 ```
 
@@ -517,7 +519,8 @@ ssn = field.decrypt(encrypted_ssn)
 ## Error Handling
 
 ```python
-from rick.crypto import Fernet256, InvalidToken
+from rick.crypto import Fernet256
+from rick.crypto.fernet256 import InvalidToken
 
 cipher = Fernet256(Fernet256.generate_key())
 

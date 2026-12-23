@@ -1,6 +1,6 @@
 # Rick
 
-[![Tests](https://github.com/oddbit-project/rick/actions/workflows/run-tests.yml/badge.svg?branch=master)](https://github.com/oddbit-project/rick/actions/workflows/run-tests.yml)
+[![Tests](https://github.com/oddbit-project/rick/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/oddbit-project/rick/actions/workflows/ci.yml)
 [![pypi](https://img.shields.io/pypi/v/rick.svg)](https://pypi.org/project/rick/)
 [![Python](https://img.shields.io/pypi/pyversions/rick.svg)](https://pypi.org/project/rick/)
 [![license](https://img.shields.io/pypi/l/rick.svg)](https://github.com/oddbit-project/rick/blob/master/LICENSE)
@@ -176,7 +176,8 @@ user = cache.get('user:123')
 # Encrypted cache for sensitive data
 secure_cache = CryptRedisCache(
     key='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
-    host='localhost'
+    host='localhost',
+    bind_context=True  # reject values moved to another key or restored after expiring
 )
 
 secure_cache.set('api_token', {'token': 'secret123'})
@@ -340,7 +341,7 @@ Contributions are welcome! Rick is maintained by the OddBit organization.
 
 ## Security
 
-For security concerns, please review our security policy or contact the maintainers directly.
+For security concerns, please contact the maintainers directly.
 
 ### Security Features
 
