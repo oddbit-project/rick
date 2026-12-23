@@ -1,4 +1,4 @@
-RICK_VERSION = ["0", "8", "6"]
+RICK_VERSION = ["0", "8", "7"]
 
 
 def get_version():
