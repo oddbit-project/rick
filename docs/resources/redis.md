@@ -346,11 +346,12 @@ print(prod_cache.get('config'))  # {'debug': False}
 ### Basic Encrypted Cache
 
 ```python
+import os
 from rick.resource.redis import CryptRedisCache
 
 # Create encrypted cache (key must be 64 characters)
 cache = CryptRedisCache(
-    key='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+    key=os.environ['CACHE_KEY'],  # 64 characters, generated once with secrets.token_hex(32)
     host='localhost',
     port=6379
 )
@@ -406,11 +407,12 @@ print(session['username'])  # 'jdoe'
 ### Encrypted API Key Storage
 
 ```python
+import os
 from rick.resource.redis import CryptRedisCache
 
 # Cache for encrypted API keys
 api_cache = CryptRedisCache(
-    key='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',  # exactly 64 characters
+    key=os.environ['CACHE_KEY'],  # 64 characters, generated once with secrets.token_hex(32)
     host='localhost',
     db=1,
     prefix='api:keys:',

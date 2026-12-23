@@ -58,7 +58,7 @@ Rick provides two Redis cache implementations:
 
 - **[RedisCache](redis.md#rediscache)** - Basic Redis caching with pickle serialization
 - **[CryptRedisCache](redis.md#cryptrediscache)** - Encrypted Redis cache for sensitive data, with
-  [optional protection](redis.md#binding-values-to-their-key-and-expiry-cwe-345) against swapped or replayed entries
+  [optional protection](redis.md#binding-values-to-their-key-and-expiry-cwe-345) against swapped or expired entries
 
 Features:
 
