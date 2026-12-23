@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - RequestRecord: `is_valid()` now returns `False` with a validation error when a nested record, recordset or recordset item has the wrong type, instead of raising `AttributeError` or `TypeError`. An explicit `None` for an optional record or recordset is treated as absent (#28)
 - Validator `alpha`, `alphanum`, `slug`, `md5`, `sha1`, `sha256`, `sha512`, `uuid` and `mac`: a valid value followed by a newline is now rejected. The patterns ended in `$`, which also matches just before a final newline (#24)
 
+### Security
+- Release workflows: actions are pinned to commit SHAs and kept up to date by Dependabot; Syft and Grype are installed at fixed versions and checked against committed checksums instead of piping install scripts from `main`; scanning, the Dependency-Track upload, and signing run in separate jobs with only the permissions and secrets each needs. `publish.yml` no longer passes a PyPI password, as releases use Trusted Publishing (#25, #26, #27)
+
 ## [0.8.6] - 2026-08-04
 
 ### Fixed
