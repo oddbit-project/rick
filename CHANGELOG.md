@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Release SBOMs now ship with their signing certificates (`.pem`), so the signatures can be verified; `sbom/README.md` describes how. `cyclonedx-bom` is installed at a fixed version
 - CryptRedisCache: new `bind_context=True` option that stores the key and expiry inside the encrypted value, so a party able to write to Redis can no longer move a genuine value to another key or restore an expired one (CWE-345). It is off by default and nothing changes unless you enable it; when you do, existing entries are treated as misses. The docs describe the default's limits and what the option does not cover (#23)
 
+### Changed
+- Dependencies updated: `cryptography>=51.0.1`, `bcrypt>=5.1.0`, `redis>=8.1.0`, `msgpack>=1.2.4`, `setuptools>=84.2.1`, `wheel==0.48.0`. `Deprecated` is no longer pinned to 1.3.1 and accepts up to 3.x, which needs Python 3.12 or later
+- Documentation: corrected examples that failed when run (configuration values are read with `config['name']`, `InvalidToken` is imported from `rick.crypto.fernet256`, `CryptRedisCache` keys have exactly 64 characters), and the statements that `BcryptHasher.is_valid()` never raises and that msgpack restores `memoryview` objects
+
 ## [0.8.6] - 2026-08-04
 
 ### Fixed
