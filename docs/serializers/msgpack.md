@@ -30,7 +30,7 @@ The serializer uses MessagePack extension types to preserve Python object types:
 | `decimal.Decimal`   | EXT_TYPE_DECIMAL (3)    | String representation | `Decimal()` constructor    |
 | `uuid.UUID`         | EXT_TYPE_UUID (4)       | 16-byte binary        | `UUID(bytes=...)`          |
 | Dataclasses         | EXT_TYPE_DATACLASS (5)  | Dict with class info  | Dynamic reconstruction     |
-| `memoryview`        | EXT_TYPE_MEMORYVIEW (6) | Binary bytes          | `memoryview()` constructor |
+| `memoryview`        | Native binary           | Binary bytes          | Returned as `bytes`        |
 | Custom objects      | EXT_TYPE_OBJECT (7)     | Dict with class info  | Dynamic reconstruction     |
 
 ## API Functions
@@ -505,7 +505,7 @@ packed = msgpack.packb(data)
 restored = msgpack.unpackb(packed)
 
 assert isinstance(restored['content'], bytes)
-assert isinstance(restored['view'], memoryview)
+assert isinstance(restored['view'], bytes)  # a memoryview is restored as bytes
 ```
 
 

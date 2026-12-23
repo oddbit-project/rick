@@ -79,9 +79,9 @@ class DatabaseConfig(EnvironmentConfig):
 config = DatabaseConfig().build()
 
 # Access configuration (keys are lowercase)
-print(config.db_host)  # 'localhost' or value from DB_HOST env var
-print(config.db_port)  # 5432 or value from DB_PORT env var
-print(config.db_ssl)  # False or value from DB_SSL env var
+print(config['db_host'])  # 'localhost' or value from DB_HOST env var
+print(config['db_port'])  # 5432 or value from DB_PORT env var
+print(config['db_ssl'])  # False or value from DB_SSL env var
 ```
 
 ### Type Conversion
@@ -109,10 +109,10 @@ class AppConfig(EnvironmentConfig):
 
 config = AppConfig().build()
 
-print(config.debug_mode)  # True (bool)
-print(config.max_workers)  # 8 (int)
-print(config.allowed_hosts)  # ['localhost', '127.0.0.1', 'example.com']
-print(config.feature_flags)  # {'new_ui': True, 'beta_features': False}
+print(config['debug_mode'])  # True (bool)
+print(config['max_workers'])  # 8 (int)
+print(config['allowed_hosts'])  # ['localhost', '127.0.0.1', 'example.com']
+print(config['feature_flags'])  # {'new_ui': True, 'beta_features': False}
 ```
 
 ### Supported Types
@@ -141,7 +141,7 @@ class CustomConfig(EnvironmentConfig):
 
 # export SERVERS=server1;server2;server3
 config = CustomConfig().build()
-print(config.servers)  # ['server1', 'server2', 'server3']
+print(config['servers'])  # ['server1', 'server2', 'server3']
 ```
 
 ### Validation
@@ -209,8 +209,8 @@ class PrefixedConfig(EnvironmentConfig):
 # Build with prefix
 config = PrefixedConfig().build(prefix="MYAPP_")
 
-print(config.db_host)  # 'production-server'
-print(config.db_port)  # 3306
+print(config['db_host'])  # 'production-server'
+print(config['db_port'])  # 3306
 ```
 
 ### StrOrFile Wrapper
@@ -235,8 +235,8 @@ config = SecureConfig().build()
 
 # If API_KEY starts with '/' or './', content is read from file
 # Otherwise, the value is used as-is
-print(config.api_key)  # Content of /secrets/api-key.txt
-print(config.db_password)  # "plaintext_password"
+print(config['api_key'])  # Content of /secrets/api-key.txt
+print(config['db_password'])  # "plaintext_password"
 ```
 
 **StrOrFile Rules:**
@@ -309,7 +309,7 @@ os.environ['ALLOWED_HOSTS'] = 'api.example.com,www.example.com'
 config = ProductionConfig().build()
 
 # Use configuration
-print(f"Connecting to {config.db_host}:{config.db_port}/{config.db_name}")
+print(f"Connecting to {config['db_host']}:{config['db_port']}/{config['db_name']}")
 ```
 
 ## JsonFileConfig
@@ -337,8 +337,8 @@ class DatabaseConfig(JsonFileConfig):
 # Load from file (values in file override defaults)
 config = DatabaseConfig("config.json").build()
 
-print(config.db_host)  # Value from config.json or default
-print(config.db_port)  # Value from config.json or default
+print(config['db_host'])  # Value from config.json or default
+print(config['db_port'])  # Value from config.json or default
 ```
 
 ### Example JSON File
@@ -411,9 +411,9 @@ config = AppConfig("config.json").build(override_data={
     'port': 9000
 })
 
-print(config.debug)  # True (overridden)
-print(config.port)  # 9000 (overridden)
-print(config.host)  # Value from file or default
+print(config['debug'])  # True (overridden)
+print(config['port'])  # 9000 (overridden)
+print(config['host'])  # Value from file or default
 ```
 
 ### Reload Configuration
@@ -471,8 +471,8 @@ class AppConfig(TomlFileConfig):
 # Load from TOML file
 config = AppConfig("config.toml").build()
 
-print(config.app_name)  # Value from config.toml or default
-print(config.database)  # Nested dict from TOML
+print(config['app_name'])  # Value from config.toml or default
+print(config['database'])  # Nested dict from TOML
 ```
 
 ### Example TOML File
@@ -623,8 +623,8 @@ from rick.resource.config import json_config_file
 # Simple loading
 config = json_config_file("config.json")
 
-print(config.db_host)
-print(config.api_key)
+print(config['db_host'])
+print(config['api_key'])
 ```
 
 ### toml_config_file()
@@ -637,8 +637,8 @@ from rick.resource.config import toml_config_file
 # Simple loading
 config = toml_config_file("config.toml")
 
-print(config.app_name)
-print(config.database)
+print(config['app_name'])
+print(config['database'])
 ```
 
 ### config_file()
@@ -651,8 +651,8 @@ from rick.resource.config import config_file
 # Auto-detect format based on extension
 config = config_file("config.json")  # or config.toml
 
-print(config.debug)
-print(config.port)
+print(config['debug'])
+print(config['port'])
 ```
 
 ### json_file() (Legacy)
@@ -853,8 +853,8 @@ file_config = BaseConfig("config.json").build()
 
 # Override with environment variables
 class EnvConfig(EnvironmentConfig):
-    APP_NAME = file_config.app_name
-    PORT = file_config.port
+    APP_NAME = file_config['app_name']
+    PORT = file_config['port']
     DEBUG = False  # Override in env
 
 
@@ -964,11 +964,11 @@ def load_configuration():
 if __name__ == "__main__":
     config = load_configuration()
 
-    print(f"Starting {config.app_name} v{config.version}")
-    print(f"Server: {config.host}:{config.port}")
-    print(f"Workers: {config.workers}")
-    print(f"Debug: {config.debug}")
-    print(f"Database: {config.database['host']}:{config.database['port']}")
+    print(f"Starting {config['app_name']} v{config['version']}")
+    print(f"Server: {config['host']}:{config['port']}")
+    print(f"Workers: {config['workers']}")
+    print(f"Debug: {config['debug']}")
+    print(f"Database: {config['database']['host']}:{config['database']['port']}")
 ```
 
 ## Related Topics

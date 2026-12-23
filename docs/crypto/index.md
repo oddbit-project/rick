@@ -105,14 +105,15 @@ hash_512 = sha512_hash(data)
 ### Secure Data Storage
 
 ```python
-from rick.crypto import Fernet256
+import secrets
 from rick.resource.redis import CryptRedisCache
 
-# Use Fernet256 with encrypted Redis cache
-key = Fernet256.generate_key()
+# Encrypted Redis cache, using Fernet256 internally. The key must have exactly 64 characters
+key = secrets.token_hex(32)
 cache = CryptRedisCache(
-    key=key.decode('utf-8'),
-    host='localhost'
+    key=key,
+    host='localhost',
+    bind_context=True  # reject values moved to another key or restored after expiring
 )
 
 # Store sensitive data

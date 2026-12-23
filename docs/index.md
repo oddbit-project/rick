@@ -226,6 +226,7 @@ config = ProductionConfig().build()
 ### Redis Caching
 
 ```python
+import os
 from rick.resource.redis import RedisCache, CryptRedisCache
 from rick.serializer.msgpack import msgpack
 
@@ -242,8 +243,9 @@ user = cache.get('user:123')
 
 # Encrypted cache for sensitive data
 secure_cache = CryptRedisCache(
-    key='your-64-character-encryption-key-here-must-be-exactly-64ch',
-    host='localhost'
+    key=os.environ['CACHE_KEY'],  # 64 characters, generated once with secrets.token_hex(32)
+    host='localhost',
+    bind_context=True  # reject values moved to another key or restored after expiring
 )
 
 secure_cache.set('api_token', {'token': 'secret123'})
