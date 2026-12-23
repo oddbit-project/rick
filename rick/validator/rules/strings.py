@@ -14,7 +14,7 @@ from .rule import Rule, registry
 @registry.register_cls(name="alpha")
 class Alpha(Rule):
     MSG_ERROR = "only alphabetic characters allowed"
-    RE_ALPHA = re.compile(r"^[a-zA-Z]+$")
+    RE_ALPHA = re.compile(r"^[a-zA-Z]+\Z")
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None
@@ -29,7 +29,7 @@ class Alpha(Rule):
 @registry.register_cls(name="alphanum")
 class AlphaNum(Rule):
     MSG_ERROR = "only alphanumeric characters allowed"
-    RE_ALPHANUM = re.compile(r"^[a-zA-Z0-9]+$")
+    RE_ALPHANUM = re.compile(r"^[a-zA-Z0-9]+\Z")
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None
@@ -44,7 +44,7 @@ class AlphaNum(Rule):
 @registry.register_cls(name="slug")
 class Slug(Rule):
     MSG_ERROR = "only alphabetic characters or dash (-,_) allowed"
-    RE_SLUG = re.compile(r"^[-a-zA-Z0-9_]+$")
+    RE_SLUG = re.compile(r"^[-a-zA-Z0-9_]+\Z")
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None

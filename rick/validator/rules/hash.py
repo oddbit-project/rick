@@ -9,7 +9,7 @@ from .rule import Rule, registry
 @registry.register_cls(name="md5")
 class MD5(Rule):
     MSG_ERROR = "invalid md5 hash"
-    REGEX = re.compile(r"^[0-9a-f]{32}$", re.IGNORECASE)
+    REGEX = re.compile(r"^[0-9a-f]{32}\Z", re.IGNORECASE)
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None
@@ -23,7 +23,7 @@ class MD5(Rule):
 @registry.register_cls(name="sha1")
 class SHA1(Rule):
     MSG_ERROR = "invalid sha1 hash"
-    REGEX = re.compile(r"^[0-9a-f]{40}$", re.IGNORECASE)
+    REGEX = re.compile(r"^[0-9a-f]{40}\Z", re.IGNORECASE)
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None
@@ -37,7 +37,7 @@ class SHA1(Rule):
 @registry.register_cls(name="sha256")
 class SHA256(Rule):
     MSG_ERROR = "invalid sha256 hash"
-    REGEX = re.compile(r"^[0-9a-f]{64}$", re.IGNORECASE)
+    REGEX = re.compile(r"^[0-9a-f]{64}\Z", re.IGNORECASE)
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None
@@ -51,7 +51,7 @@ class SHA256(Rule):
 @registry.register_cls(name="sha512")
 class SHA512(Rule):
     MSG_ERROR = "invalid sha512 hash"
-    REGEX = re.compile(r"^[0-9a-f]{128}$", re.IGNORECASE)
+    REGEX = re.compile(r"^[0-9a-f]{128}\Z", re.IGNORECASE)
 
     def validate(
         self, value, options: list = None, error_msg=None, translator: Translator = None
