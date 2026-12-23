@@ -137,11 +137,7 @@ Verify a password against a hash.
 
 **Returns:**
 
-- `bool`: True if password matches hash, False otherwise
-
-**Raises:**
-
-- `ValueError`: If hash is malformed
+- `bool`: True if password matches hash, False otherwise, including when the hash is malformed
 
 **Example:**
 
@@ -465,11 +461,9 @@ try:
 except ValueError as e:
     print(f"Invalid hash: {e}")
 
-try:
-    # Malformed hash; a wrong password returns False instead
-    hasher.is_valid("password", "malformed_hash")
-except ValueError as e:
-    print(f"Invalid hash: {e}")
+# A malformed hash does not raise here, it never matches
+is_valid = hasher.is_valid("password", "malformed_hash")
+print(is_valid)  # False
 ```
 
 ## Related

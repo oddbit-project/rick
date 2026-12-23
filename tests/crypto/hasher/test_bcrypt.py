@@ -39,3 +39,22 @@ class TestBcryptHasher:
         for pwd in self.invalid_passwords:
             with pytest.raises(ValueError):
                 _ = bc.hash(pwd)
+
+    @pytest.mark.parametrize(
+        "pw_hash",
+        [
+            "",
+            "malformed_hash",
+            "$2b$08$",
+            "$2b$08$short",
+            "$2b$99$Ex7KPIGtDml1hzlpSjlZv.S4F6ToP1DD1L8bylO6i6v8U9OmCU.IG",
+            "$2b$08$!!7KPIGtDml1hzlpSjlZv.S4F6ToP1DD1L8bylO6i6v8U9OmCU.IG",
+            "$2b$08$Ex7KPIGtDml1hzlpSjlZv.S4F6ToP1DD1L8bylO6i6v8U9OmCU",
+        ],
+    )
+    def test_is_valid_malformed_hash(self, pw_hash):
+        assert BcryptHasher(self.rounds).is_valid("12345678", pw_hash) is False
+
+    def test_is_valid_wrong_password(self):
+        bc = BcryptHasher(self.rounds)
+        assert bc.is_valid("wrong", self.valid_passwords["12345678"]) is False

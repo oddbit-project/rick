@@ -4,6 +4,11 @@ All notable changes to the [Rick](https://github.com/oddbit-project/rick) projec
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+- BcryptHasher: `is_valid()` now returns `False` for a malformed hash instead of raising `ValueError`, so a corrupt stored hash fails the login rather than causing an unhandled error. `need_rehash()` still raises
+
 ## [0.8.7] - 2026-12-23
 
 ### Fixed

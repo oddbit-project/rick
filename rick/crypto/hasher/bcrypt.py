@@ -36,7 +36,7 @@ class BcryptHasher(HasherInterface):
         Compares a cleartext password with a password hash
         :param password: clear password
         :param pw_hash: hash to validate
-        :return: True if the hash matches the supplied password
+        :return: True if the hash matches the supplied password; False if it doesn't, or if the hash is malformed
         """
         pw_hash = pw_hash.encode("utf-8")
         password = password.encode("utf-8")
@@ -46,7 +46,12 @@ class BcryptHasher(HasherInterface):
         if len(password) > 72:
             return False
 
-        return hmac.compare_digest(bcrypt.hashpw(password, pw_hash), pw_hash)
+        try:
+            result = bcrypt.hashpw(password, pw_hash)
+        except ValueError:
+            # malformed hash, no password can match it
+            return False
+        return hmac.compare_digest(result, pw_hash)
 
     def need_rehash(self, pw_hash, prefix=None):
         """
