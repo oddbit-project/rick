@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2064,10 +2064,10 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">cast_int</span><span class="p">(</span><span class="s2">&quot;42&quot;</span><span class="p">)</span>    <span class="c1"># 42</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">cast_int</span><span class="p">(</span><span class="s2">&quot;abc&quot;</span><span class="p">)</span>   <span class="c1"># None</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">cast_float</span><span class="p">(</span><span class="s2">&quot;3.14&quot;</span><span class="p">)</span> <span class="c1"># 3.14</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">cast_str</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>     <span class="c1"># &quot;123&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">cast_int</span><span class="p">(</span><span class="s2">"42"</span><span class="p">)</span>    <span class="c1"># 42</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">cast_int</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">)</span>   <span class="c1"># None</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">cast_float</span><span class="p">(</span><span class="s2">"3.14"</span><span class="p">)</span> <span class="c1"># 3.14</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">cast_str</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>     <span class="c1"># "123"</span>
 </code></pre></div>
 <h2 id="datetime">datetime</h2>
 <p>Date/time utilities.</p>
@@ -2076,7 +2076,7 @@
 </code></pre></div>
 <h3 id="iso8601_now-str">iso8601_now() -&gt; str</h3>
 <p>Return the current date and time as an ISO 8601 string with timezone info.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">iso8601_now</span><span class="p">()</span>  <span class="c1"># &#39;2025-11-06T10:30:45.123456+00:00&#39;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">iso8601_now</span><span class="p">()</span>  <span class="c1"># '2025-11-06T10:30:45.123456+00:00'</span>
 </code></pre></div>
 <h2 id="loader">loader</h2>
 <p>Dynamic class loading.</p>
@@ -2085,11 +2085,11 @@
 </code></pre></div>
 <h3 id="load_classpath-str-raise_exception-bool-false-class-or-none">load_class(path: str, raise_exception: bool = False) -&gt; class or None</h3>
 <p>Load a class by its dotted module path.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="bp">cls</span> <span class="o">=</span> <span class="n">load_class</span><span class="p">(</span><span class="s1">&#39;rick.resource.redis.RedisCache&#39;</span><span class="p">)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">cache</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s1">&#39;localhost&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="bp">cls</span> <span class="o">=</span> <span class="n">load_class</span><span class="p">(</span><span class="s1">'rick.resource.redis.RedisCache'</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">cache</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s1">'localhost'</span><span class="p">)</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Raises ModuleNotFoundError if not found</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="bp">cls</span> <span class="o">=</span> <span class="n">load_class</span><span class="p">(</span><span class="s1">&#39;nonexistent.Module&#39;</span><span class="p">,</span> <span class="n">raise_exception</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="bp">cls</span> <span class="o">=</span> <span class="n">load_class</span><span class="p">(</span><span class="s1">'nonexistent.Module'</span><span class="p">,</span> <span class="n">raise_exception</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -2115,19 +2115,19 @@
 <p>Get a list of public, non-callable attribute names from an object. If the object has a <code>_fieldmap</code>
 attribute, its keys are used instead.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;John&quot;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"John"</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">age</span> <span class="o">=</span> <span class="mi">30</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        <span class="k">pass</span>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">get_attribute_names</span><span class="p">(</span><span class="n">User</span><span class="p">())</span>  <span class="c1"># [&#39;age&#39;, &#39;name&#39;]</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">get_attribute_names</span><span class="p">(</span><span class="n">User</span><span class="p">())</span>  <span class="c1"># ['age', 'name']</span>
 </code></pre></div>
 <h3 id="is_objectparam-bool">is_object(param) -&gt; bool</h3>
 <p>Check if <code>param</code> is an object instance (not a type, str, or falsy value).</p>
 <h3 id="full_nameobj-str">full_name(obj) -&gt; str</h3>
 <p>Return the fully qualified class name of an object.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rick.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Di</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">full_name</span><span class="p">(</span><span class="n">Di</span><span class="p">())</span>  <span class="c1"># &#39;rick.base.di.Di&#39;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">full_name</span><span class="p">(</span><span class="n">Di</span><span class="p">())</span>  <span class="c1"># 'rick.base.di.Di'</span>
 </code></pre></div>
 <h2 id="string">string</h2>
 <p>String case conversion utilities.</p>
@@ -2136,11 +2136,11 @@ attribute, its keys are used instead.</p>
 </code></pre></div>
 <h3 id="snake_to_camelsrc-str-str">snake_to_camel(src: str) -&gt; str</h3>
 <p>Convert <code>snake_case</code> to <code>camelCase</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">snake_to_camel</span><span class="p">(</span><span class="s1">&#39;user_first_name&#39;</span><span class="p">)</span>  <span class="c1"># &#39;userFirstName&#39;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">snake_to_camel</span><span class="p">(</span><span class="s1">'user_first_name'</span><span class="p">)</span>  <span class="c1"># 'userFirstName'</span>
 </code></pre></div>
 <h3 id="snake_to_pascalsrc-str-str">snake_to_pascal(src: str) -&gt; str</h3>
 <p>Convert <code>snake_case</code> to <code>PascalCase</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">snake_to_pascal</span><span class="p">(</span><span class="s1">&#39;user_first_name&#39;</span><span class="p">)</span>  <span class="c1"># &#39;UserFirstName&#39;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">snake_to_pascal</span><span class="p">(</span><span class="s1">'user_first_name'</span><span class="p">)</span>  <span class="c1"># 'UserFirstName'</span>
 </code></pre></div>
 <h2 id="related-topics">Related Topics</h2>
 <ul>
@@ -2196,10 +2196,10 @@ attribute, its keys are used instead.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

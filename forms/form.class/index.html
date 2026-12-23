@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -654,7 +654,7 @@
   <a href="#formfieldfield_type-str-field_id-str-label-str-kwargs-fieldset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Form.field(field_type: str, field_id: str, label: str, kwargs) -&gt; FieldSet**
+        Form.**field(field_type: str, field_id: str, label: str, kwargs) -&gt; FieldSet
       
     </span>
   </a>
@@ -665,7 +665,7 @@
   <a href="#formcontrolcontrol_type-str-control_id-str-label-str-kwargs-self" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Form.control(control_type: str, control_id: str, label: str, kwargs) -&gt; self**
+        Form.**control(control_type: str, control_id: str, label: str, kwargs) -&gt; self
       
     </span>
   </a>
@@ -737,7 +737,7 @@
   <a href="#fieldsetfieldfield_type-str-field_id-str-label-str-kwargs-self" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FieldSet.field(field_type: str, field_id: str, label: str, kwargs) -&gt; self**
+        FieldSet.**field(field_type: str, field_id: str, label: str, kwargs) -&gt; self
       
     </span>
   </a>
@@ -2049,7 +2049,7 @@
   <a href="#formfieldfield_type-str-field_id-str-label-str-kwargs-fieldset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Form.field(field_type: str, field_id: str, label: str, kwargs) -&gt; FieldSet**
+        Form.**field(field_type: str, field_id: str, label: str, kwargs) -&gt; FieldSet
       
     </span>
   </a>
@@ -2060,7 +2060,7 @@
   <a href="#formcontrolcontrol_type-str-control_id-str-label-str-kwargs-self" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Form.control(control_type: str, control_id: str, label: str, kwargs) -&gt; self**
+        Form.**control(control_type: str, control_id: str, label: str, kwargs) -&gt; self
       
     </span>
   </a>
@@ -2132,7 +2132,7 @@
   <a href="#fieldsetfieldfield_type-str-field_id-str-label-str-kwargs-self" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FieldSet.field(field_type: str, field_id: str, label: str, kwargs) -&gt; self**
+        FieldSet.**field(field_type: str, field_id: str, label: str, kwargs) -&gt; self
       
     </span>
   </a>
@@ -2256,7 +2256,7 @@ provide translation services to all fields and fieldsets.</p>
 <h2 id="methods">Methods</h2>
 <h3 id="formset_actionurl-str-self">Form.<strong>set_action(url: str) -&gt; self</strong></h3>
 <p>Set the form action URL.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">form</span><span class="o">.</span><span class="n">set_action</span><span class="p">(</span><span class="s1">&#39;/api/users&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">form</span><span class="o">.</span><span class="n">set_action</span><span class="p">(</span><span class="s1">'/api/users'</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="formget_action-str">Form.<strong>get_action() -&gt; str</strong></h3>
 <p>Get the current action URL.</p>
@@ -2268,7 +2268,7 @@ provide translation services to all fields and fieldsets.</p>
 </code></pre></div>
 <h3 id="formget_method-str">Form.<strong>get_method() -&gt; str</strong></h3>
 <p>Get the current HTTP method.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">method</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">get_method</span><span class="p">()</span>  <span class="c1"># &quot;POST&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">method</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">get_method</span><span class="p">()</span>  <span class="c1"># "POST"</span>
 </code></pre></div>
 <h3 id="formclear">Form.<strong>clear()</strong></h3>
 <p>Remove all fields, fieldsets, controls, and reset method and action to defaults.</p>
@@ -2278,11 +2278,11 @@ provide translation services to all fields and fieldsets.</p>
 <p>Add or retrieve a fieldset. If the fieldset doesn't exist, it is created. If it already exists,
 its label is updated (unless label is empty).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Create a fieldset</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">fs</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">fieldset</span><span class="p">(</span><span class="s1">&#39;personal&#39;</span><span class="p">,</span> <span class="s1">&#39;Personal Information&#39;</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">fs</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">fieldset</span><span class="p">(</span><span class="s1">'personal'</span><span class="p">,</span> <span class="s1">'Personal Information'</span><span class="p">)</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Add fields to it</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">fs</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;Full Name&#39;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">fs</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="s1">&#39;email&#39;</span><span class="p">,</span> <span class="s1">&#39;Email&#39;</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="s1">&#39;required|email&#39;</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">fs</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">,</span> <span class="s1">'Full Name'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">fs</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'email'</span><span class="p">,</span> <span class="s1">'Email'</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="s1">'required|email'</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -2290,10 +2290,10 @@ its label is updated (unless label is empty).</p>
 <li><code>label</code> (str) - Fieldset legend/label (translated automatically)</li>
 </ul>
 <p><strong>Returns:</strong> <code>FieldSet</code> instance</p>
-<h3 id="formfieldfield_type-str-field_id-str-label-str-kwargs-fieldset">Form.<strong>field(field_type: str, field_id: str, label: str, </strong>kwargs) -&gt; FieldSet**</h3>
+<h3 id="formfieldfield_type-str-field_id-str-label-str-kwargs-fieldset">Form.**field(field_type: str, field_id: str, label: str, <strong>kwargs) -&gt; FieldSet</strong></h3>
 <p>Add a field to the default fieldset. This is an alias for <code>fieldset(DEFAULT_FIELDSET, "").field(...)</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">form</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="s1">&#39;username&#39;</span><span class="p">,</span> <span class="s1">&#39;Username&#39;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">form</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;password&#39;</span><span class="p">,</span> <span class="s1">&#39;password&#39;</span><span class="p">,</span> <span class="s1">&#39;Password&#39;</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="s1">&#39;required|minlen:8&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">form</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'username'</span><span class="p">,</span> <span class="s1">'Username'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">form</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'password'</span><span class="p">,</span> <span class="s1">'password'</span><span class="p">,</span> <span class="s1">'Password'</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="s1">'required|minlen:8'</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -2302,10 +2302,10 @@ its label is updated (unless label is empty).</p>
 <li><code>label</code> (str) - Field label (translated automatically)</li>
 <li><code>**kwargs</code> - Additional parameters passed to <a href="../field.class/">Field</a> constructor</li>
 </ul>
-<h3 id="formcontrolcontrol_type-str-control_id-str-label-str-kwargs-self">Form.<strong>control(control_type: str, control_id: str, label: str, </strong>kwargs) -&gt; self**</h3>
+<h3 id="formcontrolcontrol_type-str-control_id-str-label-str-kwargs-self">Form.**control(control_type: str, control_id: str, label: str, <strong>kwargs) -&gt; self</strong></h3>
 <p>Add a control element (e.g. submit button) to the form.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">form</span><span class="o">.</span><span class="n">control</span><span class="p">(</span><span class="s1">&#39;submit&#39;</span><span class="p">,</span> <span class="s1">&#39;btn_save&#39;</span><span class="p">,</span> <span class="s1">&#39;Save&#39;</span><span class="p">)</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">form</span><span class="o">.</span><span class="n">control</span><span class="p">(</span><span class="s1">&#39;button&#39;</span><span class="p">,</span> <span class="s1">&#39;btn_cancel&#39;</span><span class="p">,</span> <span class="s1">&#39;Cancel&#39;</span><span class="p">,</span> <span class="n">attributes</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;class&#39;</span><span class="p">:</span> <span class="s1">&#39;secondary&#39;</span><span class="p">})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">form</span><span class="o">.</span><span class="n">control</span><span class="p">(</span><span class="s1">'submit'</span><span class="p">,</span> <span class="s1">'btn_save'</span><span class="p">,</span> <span class="s1">'Save'</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">form</span><span class="o">.</span><span class="n">control</span><span class="p">(</span><span class="s1">'button'</span><span class="p">,</span> <span class="s1">'btn_cancel'</span><span class="p">,</span> <span class="s1">'Cancel'</span><span class="p">,</span> <span class="n">attributes</span><span class="o">=</span><span class="p">{</span><span class="s1">'class'</span><span class="p">:</span> <span class="s1">'secondary'</span><span class="p">})</span>
 </code></pre></div>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -2325,7 +2325,7 @@ its label is updated (unless label is empty).</p>
 <p>Add or override a validation error for a field. The error message is translated if a
 translator is available.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">if</span> <span class="n">username_taken</span><span class="p">:</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">form</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;username&#39;</span><span class="p">,</span> <span class="s1">&#39;Username already in use&#39;</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">form</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">'username'</span><span class="p">,</span> <span class="s1">'Username already in use'</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -2349,7 +2349,7 @@ translator is available.</p>
 <li><code>label</code> (str) - Fieldset label</li>
 <li><code>fields</code> (dict) - Dictionary of fields in this fieldset</li>
 </ul>
-<h3 id="fieldsetfieldfield_type-str-field_id-str-label-str-kwargs-self">FieldSet.<strong>field(field_type: str, field_id: str, label: str, </strong>kwargs) -&gt; self**</h3>
+<h3 id="fieldsetfieldfield_type-str-field_id-str-label-str-kwargs-self">FieldSet.**field(field_type: str, field_id: str, label: str, <strong>kwargs) -&gt; self</strong></h3>
 <p>Add a field to the fieldset. The field is also registered on the parent form.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -2374,23 +2374,23 @@ translator is available.</p>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">UserForm</span><span class="p">(</span><span class="n">Form</span><span class="p">):</span>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">set_action</span><span class="p">(</span><span class="s1">&#39;/users&#39;</span><span class="p">)</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">set_action</span><span class="p">(</span><span class="s1">'/users'</span><span class="p">)</span>
 <a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">set_method</span><span class="p">(</span><span class="n">Form</span><span class="o">.</span><span class="n">METHOD_POST</span><span class="p">)</span>
 <a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
 <a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>        <span class="c1"># Personal information fieldset</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>        <span class="n">personal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fieldset</span><span class="p">(</span><span class="s1">&#39;personal&#39;</span><span class="p">,</span> <span class="s1">&#39;Personal Info&#39;</span><span class="p">)</span>
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>        <span class="n">personal</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="s1">&#39;first_name&#39;</span><span class="p">,</span> <span class="s1">&#39;First Name&#39;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>        <span class="n">personal</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="s1">&#39;last_name&#39;</span><span class="p">,</span> <span class="s1">&#39;Last Name&#39;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>        <span class="n">personal</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="s1">&#39;email&#39;</span><span class="p">,</span> <span class="s1">&#39;Email&#39;</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="s1">&#39;required|email&#39;</span><span class="p">)</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>        <span class="n">personal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fieldset</span><span class="p">(</span><span class="s1">'personal'</span><span class="p">,</span> <span class="s1">'Personal Info'</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>        <span class="n">personal</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'first_name'</span><span class="p">,</span> <span class="s1">'First Name'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>        <span class="n">personal</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'last_name'</span><span class="p">,</span> <span class="s1">'Last Name'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>        <span class="n">personal</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="s1">'email'</span><span class="p">,</span> <span class="s1">'Email'</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="s1">'required|email'</span><span class="p">)</span>
 <a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>
 <a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>        <span class="c1"># Account fieldset</span>
-<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>        <span class="n">account</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fieldset</span><span class="p">(</span><span class="s1">&#39;account&#39;</span><span class="p">,</span> <span class="s1">&#39;Account Settings&#39;</span><span class="p">)</span>
-<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>        <span class="n">account</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;password&#39;</span><span class="p">,</span> <span class="s1">&#39;password&#39;</span><span class="p">,</span> <span class="s1">&#39;Password&#39;</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="s1">&#39;required|minlen:8&#39;</span><span class="p">)</span>
-<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>        <span class="n">account</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">&#39;select&#39;</span><span class="p">,</span> <span class="s1">&#39;role&#39;</span><span class="p">,</span> <span class="s1">&#39;Role&#39;</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;user&#39;</span><span class="p">,</span> <span class="s1">&#39;admin&#39;</span><span class="p">])</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>        <span class="n">account</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fieldset</span><span class="p">(</span><span class="s1">'account'</span><span class="p">,</span> <span class="s1">'Account Settings'</span><span class="p">)</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>        <span class="n">account</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'password'</span><span class="p">,</span> <span class="s1">'password'</span><span class="p">,</span> <span class="s1">'Password'</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="s1">'required|minlen:8'</span><span class="p">)</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>        <span class="n">account</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'select'</span><span class="p">,</span> <span class="s1">'role'</span><span class="p">,</span> <span class="s1">'Role'</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="p">[</span><span class="s1">'user'</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">])</span>
 <a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>
 <a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>        <span class="c1"># Controls</span>
-<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">control</span><span class="p">(</span><span class="s1">&#39;submit&#39;</span><span class="p">,</span> <span class="s1">&#39;save&#39;</span><span class="p">,</span> <span class="s1">&#39;Save&#39;</span><span class="p">)</span>
-<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">control</span><span class="p">(</span><span class="s1">&#39;button&#39;</span><span class="p">,</span> <span class="s1">&#39;cancel&#39;</span><span class="p">,</span> <span class="s1">&#39;Cancel&#39;</span><span class="p">)</span>
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">control</span><span class="p">(</span><span class="s1">'submit'</span><span class="p">,</span> <span class="s1">'save'</span><span class="p">,</span> <span class="s1">'Save'</span><span class="p">)</span>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">control</span><span class="p">(</span><span class="s1">'button'</span><span class="p">,</span> <span class="s1">'cancel'</span><span class="p">,</span> <span class="s1">'Cancel'</span><span class="p">)</span>
 <a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>
 <a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a>
 <a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="n">form</span> <span class="o">=</span> <span class="n">UserForm</span><span class="p">()</span>
@@ -2455,10 +2455,10 @@ translator is available.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

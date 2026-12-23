@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2343,19 +2343,19 @@ on first retrieval. If <code>item</code> is an object, callable, or lambda, it i
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">di</span> <span class="o">=</span> <span class="n">Di</span><span class="p">()</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Register an object</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">di</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;config&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;debug&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">di</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'config'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'debug'</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># Register a class (instantiated lazily with di as argument)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">di</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;cache&#39;</span><span class="p">,</span> <span class="n">RedisCache</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">di</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'cache'</span><span class="p">,</span> <span class="n">RedisCache</span><span class="p">)</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Register a factory</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">di</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;logger&#39;</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">di</span><span class="p">:</span> <span class="n">Logger</span><span class="p">(</span><span class="n">di</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;config&#39;</span><span class="p">)))</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">di</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'logger'</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">di</span><span class="p">:</span> <span class="n">Logger</span><span class="p">(</span><span class="n">di</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'config'</span><span class="p">)))</span>
 </code></pre></div>
 <p><strong>Raises:</strong> <code>RuntimeError</code> if name already exists and <code>replace</code> is <code>False</code></p>
 <h4 id="digetname-str">Di.<strong>get(name: str)</strong></h4>
 <p>Retrieve a dependency. Results are cached via <code>lru_cache</code> — callables and factories are executed once on first
 access, and the result replaces the factory in the registry.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">di</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;config&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">di</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'config'</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Raises:</strong> <code>RuntimeError</code> if name is not found (checks parent if scoped)</p>
 <h4 id="dihasname-str-bool">Di.<strong>has(name: str) -&gt; bool</strong></h4>
@@ -2364,7 +2364,7 @@ access, and the result replaces the factory in the registry.</p>
 <p>Return a list of all registered names.</p>
 <h4 id="diregistername-str">Di.<strong>register(name: str)</strong></h4>
 <p>Decorator to register a class:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nd">@di</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s1">&#39;service&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nd">@di</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s1">'service'</span><span class="p">)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyService</span><span class="p">:</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">di</span><span class="p">):</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="k">pass</span>
@@ -2373,9 +2373,9 @@ access, and the result replaces the factory in the registry.</p>
 <p>Decorator to replace an existing dependency.</p>
 <h4 id="discopedname-str-di">Di.<strong>scoped(name: str) -&gt; Di</strong></h4>
 <p>Create a child <code>Di</code> instance. The child can access parent dependencies via <code>get()</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">child</span> <span class="o">=</span> <span class="n">di</span><span class="o">.</span><span class="n">scoped</span><span class="p">(</span><span class="s1">&#39;request_scope&#39;</span><span class="p">)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">child</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;user&#39;</span><span class="p">,</span> <span class="n">current_user</span><span class="p">)</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">child</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;config&#39;</span><span class="p">)</span>  <span class="c1"># falls through to parent</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">child</span> <span class="o">=</span> <span class="n">di</span><span class="o">.</span><span class="n">scoped</span><span class="p">(</span><span class="s1">'request_scope'</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">child</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'user'</span><span class="p">,</span> <span class="n">current_user</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">child</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'config'</span><span class="p">)</span>  <span class="c1"># falls through to parent</span>
 </code></pre></div>
 <h4 id="diis_scoped-bool">Di.<strong>is_scoped() -&gt; bool</strong></h4>
 <p>Returns <code>True</code> if this instance has a parent.</p>
@@ -2387,18 +2387,18 @@ the container.</p>
 <p><strong>Location:</strong> <code>rick.base.Container</code></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rick.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Container</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;host&#39;</span><span class="p">:</span> <span class="s1">&#39;localhost&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">5432</span><span class="p">}</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'host'</span><span class="p">:</span> <span class="s1">'localhost'</span><span class="p">,</span> <span class="s1">'port'</span><span class="p">:</span> <span class="mi">5432</span><span class="p">}</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">c</span> <span class="o">=</span> <span class="n">Container</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;host&#39;</span><span class="p">])</span>       <span class="c1"># &#39;localhost&#39;</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;port&#39;</span><span class="p">))</span>   <span class="c1"># 5432</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;host&#39;</span><span class="p">))</span>   <span class="c1"># True</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">'host'</span><span class="p">])</span>       <span class="c1"># 'localhost'</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'port'</span><span class="p">))</span>   <span class="c1"># 5432</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">'host'</span><span class="p">))</span>   <span class="c1"># True</span>
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">))</span>          <span class="c1"># 2</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">asdict</span><span class="p">())</span>      <span class="c1"># {&#39;host&#39;: &#39;localhost&#39;, &#39;port&#39;: 5432} (deep copy)</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">asdict</span><span class="p">())</span>      <span class="c1"># {'host': 'localhost', 'port': 5432} (deep copy)</span>
 </code></pre></div>
 <p>Nested dicts are automatically wrapped as <code>Container</code> on access:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">c</span> <span class="o">=</span> <span class="n">Container</span><span class="p">({</span><span class="s1">&#39;db&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;host&#39;</span><span class="p">:</span> <span class="s1">&#39;localhost&#39;</span><span class="p">}})</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">db</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="s1">&#39;db&#39;</span><span class="p">]</span>  <span class="c1"># Container({&#39;host&#39;: &#39;localhost&#39;})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">c</span> <span class="o">=</span> <span class="n">Container</span><span class="p">({</span><span class="s1">'db'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'host'</span><span class="p">:</span> <span class="s1">'localhost'</span><span class="p">}})</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">db</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="s1">'db'</span><span class="p">]</span>  <span class="c1"># Container({'host': 'localhost'})</span>
 </code></pre></div>
 <h3 id="methods_1">Methods</h3>
 <table>
@@ -2447,10 +2447,10 @@ the container.</p>
 <p><strong>Location:</strong> <code>rick.base.MutableContainer</code></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rick.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">MutableContainer</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">mc</span> <span class="o">=</span> <span class="n">MutableContainer</span><span class="p">({</span><span class="s1">&#39;key&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">})</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">mc</span><span class="p">[</span><span class="s1">&#39;new_key&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;new_value&#39;</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">mc</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s1">&#39;key&#39;</span><span class="p">,</span> <span class="s1">&#39;updated&#39;</span><span class="p">)</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">del</span> <span class="n">mc</span><span class="p">[</span><span class="s1">&#39;new_key&#39;</span><span class="p">]</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">mc</span> <span class="o">=</span> <span class="n">MutableContainer</span><span class="p">({</span><span class="s1">'key'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">})</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">mc</span><span class="p">[</span><span class="s1">'new_key'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'new_value'</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">mc</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s1">'key'</span><span class="p">,</span> <span class="s1">'updated'</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">del</span> <span class="n">mc</span><span class="p">[</span><span class="s1">'new_key'</span><span class="p">]</span>
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">mc</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="additional-methods">Additional Methods</h3>
@@ -2483,11 +2483,11 @@ the container reflects those changes.</p>
 <p><strong>Location:</strong> <code>rick.base.ShallowContainer</code></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rick.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShallowContainer</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;key&#39;</span><span class="p">:</span> <span class="s1">&#39;value&#39;</span><span class="p">}</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'key'</span><span class="p">:</span> <span class="s1">'value'</span><span class="p">}</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">sc</span> <span class="o">=</span> <span class="n">ShallowContainer</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">data</span><span class="p">[</span><span class="s1">&#39;key&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;changed&#39;</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">sc</span><span class="p">[</span><span class="s1">&#39;key&#39;</span><span class="p">])</span>  <span class="c1"># &#39;changed&#39;</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">data</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'changed'</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">sc</span><span class="p">[</span><span class="s1">'key'</span><span class="p">])</span>  <span class="c1"># 'changed'</span>
 </code></pre></div>
 <p>Same API as <code>Container</code>, but <code>asdict()</code> returns the original dict reference.</p>
 <h2 id="registry">Registry</h2>
@@ -2503,13 +2503,13 @@ specified prototype class.</p>
 </code></pre></div>
 <h3 id="registryregister_clsname-str-override-bool-false">Registry.<strong>register_cls(name: str, override: bool = False)</strong></h3>
 <p>Decorator that instantiates the class and stores the instance:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nd">@registry</span><span class="o">.</span><span class="n">register_cls</span><span class="p">(</span><span class="s1">&#39;my_plugin&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nd">@registry</span><span class="o">.</span><span class="n">register_cls</span><span class="p">(</span><span class="s1">'my_plugin'</span><span class="p">)</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyPlugin</span><span class="p">(</span><span class="n">Plugin</span><span class="p">):</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="k">pass</span>
 </code></pre></div>
 <h3 id="registryregister_objname-str-obj-override-bool-false">Registry.<strong>register_obj(name: str, obj, override: bool = False)</strong></h3>
 <p>Register an existing object instance:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">registry</span><span class="o">.</span><span class="n">register_obj</span><span class="p">(</span><span class="s1">&#39;custom&#39;</span><span class="p">,</span> <span class="n">MyPlugin</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">registry</span><span class="o">.</span><span class="n">register_obj</span><span class="p">(</span><span class="s1">'custom'</span><span class="p">,</span> <span class="n">MyPlugin</span><span class="p">())</span>
 </code></pre></div>
 <h3 id="common-methods">Common Methods</h3>
 <table>
@@ -2554,12 +2554,12 @@ a specified prototype.</p>
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
 <a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">class_registry</span> <span class="o">=</span> <span class="n">ClassRegistry</span><span class="p">(</span><span class="n">Handler</span><span class="p">)</span>
 <a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="nd">@class_registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s1">&#39;json&#39;</span><span class="p">)</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="nd">@class_registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s1">'json'</span><span class="p">)</span>
 <a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">JsonHandler</span><span class="p">(</span><span class="n">Handler</span><span class="p">):</span>
 <a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    <span class="k">pass</span>
 <a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
 <a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="c1"># Retrieve the class (not an instance)</span>
-<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">handler_cls</span> <span class="o">=</span> <span class="n">class_registry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;json&#39;</span><span class="p">)</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">handler_cls</span> <span class="o">=</span> <span class="n">class_registry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'json'</span><span class="p">)</span>
 <a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="n">obj</span> <span class="o">=</span> <span class="n">handler_cls</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="classregistryregistername-str-override-bool-false">ClassRegistry.<strong>register(name: str, override: bool = False)</strong></h3>
@@ -2569,17 +2569,21 @@ a specified prototype.</p>
 <h2 id="maploader">MapLoader</h2>
 <p>Dynamic class loader that resolves dotted paths to classes and instantiates them with the <code>Di</code>
 container. Results are cached and circular dependencies are detected.</p>
+<p><code>get()</code> is thread-safe: construction is serialized under a reentrant lock with a double-checked
+cache, so concurrent resolution of the same name builds the object exactly once and every caller
+receives the same instance. Circular-dependency detection is per-thread, so concurrent resolution
+of the same name from different threads does not raise a false positive.</p>
 <p><strong>Location:</strong> <code>rick.base.MapLoader</code></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rick.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Di</span><span class="p">,</span> <span class="n">MapLoader</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">di</span> <span class="o">=</span> <span class="n">Di</span><span class="p">()</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">loader</span> <span class="o">=</span> <span class="n">MapLoader</span><span class="p">(</span><span class="n">di</span><span class="p">,</span> <span class="p">{</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="s1">&#39;cache&#39;</span><span class="p">:</span> <span class="s1">&#39;myapp.services.CacheService&#39;</span><span class="p">,</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="s1">&#39;mailer&#39;</span><span class="p">:</span> <span class="s1">&#39;myapp.services.MailService&#39;</span><span class="p">,</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="s1">'cache'</span><span class="p">:</span> <span class="s1">'myapp.services.CacheService'</span><span class="p">,</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="s1">'mailer'</span><span class="p">:</span> <span class="s1">'myapp.services.MailService'</span><span class="p">,</span>
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="p">})</span>
 <a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
-<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="n">cache</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;cache&#39;</span><span class="p">)</span>   <span class="c1"># imports and instantiates CacheService(di)</span>
-<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="n">mailer</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;mailer&#39;</span><span class="p">)</span> <span class="c1"># imports and instantiates MailService(di)</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="n">cache</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'cache'</span><span class="p">)</span>   <span class="c1"># imports and instantiates CacheService(di)</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="n">mailer</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'mailer'</span><span class="p">)</span> <span class="c1"># imports and instantiates MailService(di)</span>
 </code></pre></div>
 <h3 id="methods_2">Methods</h3>
 <table>
@@ -2678,10 +2682,10 @@ container. Results are cached and circular dependencies are detected.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
