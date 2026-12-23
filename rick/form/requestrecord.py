@@ -1,8 +1,9 @@
+from collections.abc import Mapping
 from inspect import isclass
 from typing import Any, Union, List
 from rick.mixin import Translator
 from rick.util.object import get_attribute_names
-from rick.validator import Validator
+from rick.validator import Validator, registry
 from deprecated import deprecated
 from .field import Field, TYPE_FIELD, TYPE_RECORD, TYPE_RECORDSET
 
@@ -123,16 +124,25 @@ class RequestRecord:
         valid_fields = self.validator.is_valid(data, self._translator)
 
         # validate records
+        # values of the wrong type are skipped here; the field's dict/list rule reports them, except when
+        # an optional value is None, which counts as absent
         valid_records = True
+        nested_data = {}
+        # instances are reused (recordsets validate every item with the same one), so drop previous values
+        for record_name in (*self.records, *self.recordsets):
+            self.fields[record_name].value = None
 
         # dict-like records
         for record_name, record in self.records.items():
             # record may or may not be required
             if record_name in data.keys():
                 record_data = data[record_name]
+                if not isinstance(record_data, Mapping):
+                    continue
                 if record.is_valid(record_data):
                     # copy potentially filtered data to the field
-                    self.fields[record_name].value = record.get_data()
+                    nested_data[record_name] = record.get_data()
+                    self.fields[record_name].value = nested_data[record_name]
                 else:
                     valid_records = False
                     self._add_record_error(record_name, record.get_errors())
@@ -141,11 +151,18 @@ class RequestRecord:
         for record_name, record in self.recordsets.items():
             # record may or may not be required
             if record_name in data.keys():
+                if not isinstance(data[record_name], (list, tuple)):
+                    continue
                 record_errors = {}
                 record_values = []
                 i = 0
                 for record_data in data[record_name]:
-                    if record.is_valid(record_data):
+                    valid_item, item_error = registry.get("dict").validate(
+                        record_data, translator=self._translator
+                    )
+                    if not valid_item:
+                        record_errors[i] = {"_": {"dict": item_error}}
+                    elif record.is_valid(record_data):
                         record_values.append(record.get_data())
                     else:
                         record_errors[i] = record.get_errors()
@@ -155,17 +172,21 @@ class RequestRecord:
                     valid_records = False
                     self._add_record_error(record_name, record_errors)
                 else:
+                    nested_data[record_name] = record_values
                     self.fields[record_name].value = record_values
 
         if valid_fields and valid_records:
             # set values for fields
             for field_name, field in self.fields.items():
+                # nested records keep their sanitized data, not the raw input
+                is_nested = field_name in self.records or field_name in self.recordsets
+                source = nested_data if is_nested else data
                 # assign raw value (or filtered value) first
-                if field_name in data.keys():
+                if field_name in source.keys():
                     if field.filter is None:
-                        field.value = data[field_name]
+                        field.value = source[field_name]
                     else:
-                        field.value = field.filter.transform(data[field_name])
+                        field.value = field.filter.transform(source[field_name])
                 else:
                     field.value = None
 

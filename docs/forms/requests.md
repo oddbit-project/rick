@@ -186,6 +186,12 @@ RequestRecord classes can be nested to build complex request validation structur
 of dict-like records.
 
 Internally, records are also represented as fields, so filtered values can be accessed like any other regular field.
+The parent holds only the fields declared in the nested class: undeclared keys are dropped, and declared fields that were
+not sent are `None`.
+
+A value of the wrong type is reported as a validation error: on the field itself for the record or list, or under the
+item's index for a list item that is not a dict. An explicit `None` for an optional record or recordset is treated as
+absent.
 
 Example:
 

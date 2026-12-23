@@ -78,3 +78,18 @@ Structure for a list of records (notice the sequence number to identify the fail
   }
 }
 ```
+
+If a list item is not a dict, the error is reported under its sequence number, using `"_"` instead of a field name:
+```
+{
+  field_name: {
+    "_": {
+        "sequence number": {
+            "_": {
+                "dict": error_message
+            }
+        }
+    }
+  }
+}
+```
