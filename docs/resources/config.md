@@ -126,6 +126,10 @@ print(config['feature_flags'])  # {'new_ui': True, 'beta_features': False}
 | `[]`         | Comma-separated   | `list`      | `['a', 'b']`     |
 | `{}`         | JSON string       | `dict`      | `{'key': 'val'}` |
 
+Accepted bool strings are `1`, `true`, `t`, `yes`, `y` and `on` for `True`, and `0`, `false`, `f`, `no`, `n` and
+`off` for `False`. Case and surrounding whitespace are ignored. Any other value, including an empty one, raises
+`ValueError`. To use the default, leave the variable unset.
+
 ### Custom List Separator
 
 ```python
