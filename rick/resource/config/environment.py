@@ -150,7 +150,14 @@ class EnvironmentConfig:
                     env_var_name
                 )
             )
-        return mapper(value)
+        try:
+            return mapper(value)
+        except ValueError as e:
+            raise ValueError(
+                "Invalid value for environment variable '{}': {}".format(
+                    env_var_name, e
+                )
+            ) from e
 
     def _str_conv(self, v) -> str:
         """
@@ -201,11 +208,18 @@ class EnvironmentConfig:
 
     def _bool_conv(self, v) -> bool:
         """
-        Bool converter
+        Bool converter; case and surrounding whitespace are ignored
         :param v:
         :return: bool
         """
-        return v in ["1", "true", "TRUE", "True", "T", "t"]
+        value = v.strip().lower()
+        if value in ("1", "true", "t", "yes", "y", "on"):
+            return True
+        if value in ("0", "false", "f", "no", "n", "off"):
+            return False
+        raise ValueError(
+            "'{}' is not a boolean; use true/false, yes/no, on/off or 1/0".format(v)
+        )
 
     def _StrOrFile_conv(self, v) -> StrOrFile:
         """

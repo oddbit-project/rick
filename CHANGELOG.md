@@ -4,6 +4,12 @@ All notable changes to the [Rick](https://github.com/oddbit-project/rick) projec
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- EnvironmentConfig: a boolean environment variable with an unrecognised or empty value now raises `ValueError` instead of being read as `False`, which could silently turn off a setting that defaults to `True`. `yes`, `y` and `on` now mean `True`. Accepted values, in any case: `1/true/t/yes/y/on` and `0/false/f/no/n/off`. **Before upgrading, check your boolean variables:** an application with any other value, or with an empty one such as `DEBUG=`, no longer starts. Values such as `yes`, `y`, `on`, `tRUE` or ` true ` were read as `False` and now turn the setting on. Unset the variable to use the default (#40)
+- EnvironmentConfig: errors when converting a value to `int`, `bool` or `dict` now name the environment variable (#40)
+
 ## [0.8.7] - 2026-12-23
 
 ### Fixed

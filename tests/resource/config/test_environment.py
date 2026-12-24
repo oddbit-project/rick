@@ -416,3 +416,42 @@ def test_environment_config_validator_execution_order():
 
     # Check that validators were called in alphabetical order (dir() order)
     assert execution_order == ["a", "b", "c"]
+
+
+class BoolConfig(EnvironmentConfig):
+    ENABLED = False
+    SECURE = True
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [(v, True) for v in ["1", "true", "TRUE", "True", "tRUE", "t", "T", "yes", "Y", "on", "ON", " true "]]
+    + [(v, False) for v in ["0", "false", "FALSE", "f", "no", "N", "off", "Off", " off\n"]],
+)
+def test_issue_40_recognised_bool_values(monkeypatch, value, expected):
+    monkeypatch.setenv("ENABLED", value)
+    monkeypatch.setenv("SECURE", value)
+    cfg = BoolConfig().build()
+    assert cfg.get("enabled") is expected
+    assert cfg.get("secure") is expected
+
+
+@pytest.mark.parametrize("value", ["", " ", "enabled", "ture", "2", "None"])
+def test_issue_40_unrecognised_bool_value_is_an_error(monkeypatch, value):
+    monkeypatch.setenv("APP_SECURE", value)
+    with pytest.raises(ValueError, match="APP_SECURE"):
+        BoolConfig().build("APP_")
+
+
+def test_issue_40_unset_bool_keeps_its_default():
+    cfg = BoolConfig().build("RICK_ISSUE_40_")
+    assert (cfg.get("enabled"), cfg.get("secure")) == (False, True)
+
+
+def test_issue_40_other_conversion_errors_name_the_variable(monkeypatch):
+    class IntConfig(EnvironmentConfig):
+        PORT = 80
+
+    monkeypatch.setenv("APP_PORT", "http")
+    with pytest.raises(ValueError, match="APP_PORT.*http"):
+        IntConfig().build("APP_")
