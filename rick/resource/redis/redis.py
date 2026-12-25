@@ -71,6 +71,7 @@ class RedisCache(CacheInterface):
         redis client instance into a RedisCache object:
         example:
             cache = RedisCache(backend=my_existing_redis)
+        Such a client stays open when the cache is discarded; close() still closes it.
         """
 
         # monitor stats on get()
@@ -81,6 +82,7 @@ class RedisCache(CacheInterface):
         self._deserialize = kwargs.pop("deserializer", pickle.loads)
         self._prefix = kwargs.pop("prefix", "")
         backend = kwargs.pop("backend", None)
+        self._owns_client = backend is None
         self._redis = backend if backend is not None else redis.Redis(**kwargs)
 
     def get(self, key):
@@ -120,9 +122,9 @@ class RedisCache(CacheInterface):
         return self.hits / total if total > 0 else 0
 
     def __del__(self):
-        if hasattr(self, "_redis") and self._redis is not None:
-            self._redis.close()
-            self._redis = None
+        # A client passed in as backend may still be in use elsewhere
+        if getattr(self, "_owns_client", False):
+            RedisCache.close(self)
 
 
 class CryptRedisCache(RedisCache):
