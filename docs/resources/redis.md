@@ -161,7 +161,7 @@ redis_client.pipeline()
 
 #### close()
 
-Close the Redis connection.
+Close the Redis connection. This also closes a client that was passed in as `backend`.
 
 ```python
 cache.close()
@@ -555,6 +555,9 @@ cache.set('key', 'value')
 # Still have access to raw client
 cache.client().info()
 ```
+
+The client stays open when the cache is discarded, so it can be shared. Calling `cache.close()` closes it for every
+user of the client.
 
 ### With Connection Pool
 
